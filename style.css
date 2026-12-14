@@ -353,13 +353,26 @@ ul, ol {
 .skills-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 16px;
+    gap: 32px 24px;
 }
+/* 無框設計：上方細線，左端疊一段主色短粗線作為重點 */
 .skills-grid li {
-    padding: 22px;
-    border-radius: var(--radius);
-    background: var(--surface);
-    border-left: 4px solid var(--secondary);
+    position: relative;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+.skills-grid li::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 0;
+    width: 32px;
+    height: 3px;
+    background: var(--primary);
+    transition: width 0.3s ease;
+}
+.skills-grid li:hover::before {
+    width: 100%;
 }
 .skills-grid h3 {
     font-size: 18px;
