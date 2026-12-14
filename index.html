@@ -3,282 +3,260 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>林靖淩 Linnea Lin | 作品集</title>
+    <title>林靖淩 Jenny Lin | 作品集</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <canvas id="background"></canvas>
-    <h1>林靖淩
-        Linnea Lin
-    </h1>
-    <div class="header-intro">
-        <p>注重於資安工程與Python後端開發，具備FastAPI與API邏輯設計經驗。</p>
-        <p>擅長拆解問題結構，進行事件分析與補齊系統功能缺口。</p>
-    </div>
-    <hr>
-    <div class="content">
-        <div class="left">
-        <h2>技術能力</h2><br>
-        <div class="left-content">
-            <ul class="skills">
-                <li>
-                    <summary>
-                        <h3>Python</h3>
-                        <p>FastAPI 後端服務</p>
-                    </summary>
-                    </li>
-                <li>
-                    <summary>
-                        <h3>Git/Github</h3>
-                        <p>版本控制、協作開發</p>
-                    </summary>
-                </li>
-                <li>
-                    <summary>
-                        <h3>Linux Ubuntu</h3>
-                        <p>系統管理、服務建置</p>
-                    </summary>
-                </li>
-                <li>
-                    <summary>
-                        <h3>Docker</h3>
-                        <p>容器化部署、CI/CD</p>
-                    </summary>
-                </li>
-                <li>
-                    <summary>
-                        <h3>ELK/ Splunk</h3>
-                        <p>log分析 監控視覺化</p>
-                    </summary>
-                </li>
-                <li>
-                    <summary>
-                        <h3>Grafana</h3>
-                        <p>資料視覺化、儀表板設計</p>
-                    </summary>
-                </li>
-                <li>
-                    <summary>
-                        <h3>Html/JavaScript</h3>
-                        <p>前端開發、互動功能實現</p>
-                    </summary>
-                </li>
-                <li>
-                    <summary>
-                        <h3>GCP</h3>
-                        <p>雲端平台、服務部署</p>
-                    </summary>
-                </li>
-            </ul>
-       
+    <!-- 背景互動點陣 -->
+    <canvas id="background" aria-hidden="true"></canvas>
+
+    <!-- 導覽列 -->
+    <header class="nav">
+        <div class="nav-inner">
+            <a class="nav-logo" href="#top">Jenny Lin</a>
+            <nav class="nav-links">
+                <a href="#works">作品</a>
+                <a href="#skills">技能</a>
+                <a href="#experience">經歷</a>
+                <a href="#contact">聯絡</a>
+            </nav>
         </div>
+    </header>
 
-        <h2>學經歷</h2><br>
-        <div class="left-content">
-            <ul class="skills">
-                <li>
-                    <summary>
-                        <h3>雲端資安工程師養成班</h3>
-                        <p>2026/04-2026/09｜進修</p>
-                    </summary>
-                </li>
-                <li>
-                    <summary>
-                        <h3>南台科技大學</h3>
-                        <p>2018/09-2025/12｜視覺傳達設計</p>
-                    </summary>
-                </li>
-                <li>
-                    <summary>
-                        <h3>台安藥局</h3>
-                        <p>2022/10-2025/07｜門市櫃台人員</p>
-                    </summary>
-                </li>
-            </ul>
-        </div>
-
-            <div class="icons">
-
-                <div class="icon-content">
-                 <div class="icon-box">
-                 <div class="icon mobile">
-                 </div></div>
-                 <p>0970750221</p>
-                 </div>
-
-                <div class="icon-content">
-                <div class="icon-box">
-                <div class="icon envelope">
-                </div></div>
-                <p><a href="mailto:a2357756@gmail.com">a2357756@gmail.com</a></p>
-                </div>
-
-                <div class="icon-content">
-                <div class="icon-box">
-                <div class="icon github">
-                </div>
-                </div>
-                <p><a href="https://github.com/a2357756" target="_blank">github.com/a2357756</a></p>
-                </div>
-
+    <main id="top">
+        <!-- 首屏介紹 -->
+        <section class="hero container">
+            <p class="hero-eyebrow">Security Engineering · Python Backend</p>
+            <h1>林靖淩 <span data-scramble>Jenny Lin</span></h1>
+            <p class="hero-intro">注重於資安工程與 Python 後端開發，具備 FastAPI 與 API 邏輯設計經驗。<br>擅長拆解問題結構，進行事件分析與補齊系統功能缺口。</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="#works">查看作品</a>
+                <a class="btn btn-outline" href="https://github.com/a2357756" target="_blank" rel="noopener">GitHub</a>
             </div>
-    </div>
-    <div class="right">
-    <h2>專案介紹</h2>
+        </section>
 
-    <ul class="project-list">
-        <li>
-            <details class="project" name="project">
-                <summary>
-                    <h3>Metis — 資安攻防演練平台</h3>
-                </summary>
+        <!-- 作品 -->
+        <section id="works" class="section container">
+            <div class="section-head">
+                <span class="section-index">01</span>
+                <h2>作品</h2>
+            </div>
 
-                <div class="project-detail">
-                    <h4>作品介紹</h4>
-                    <p>角色：紫隊組長 / 偵測規則設計・攻防事件關聯・前端戰況看板</p>
-                    <p>為中小企業紅藍隊資安演練設計的即時分析平台，供演練現場投影使用。</p>
-                    <p>平台同時收集紅隊攻擊指令與藍隊修補紀錄，透過 Python 自行開發的事件關聯邏輯，追蹤每個攻擊手法在演練過程中的狀態——攻擊是否成功突破、對應的防守漏洞是否在演練結束前被修補封堵。涵蓋外網與內網兩個環境架構、13 種攻擊技術分類（對應 MITRE ATT&amp;CK 框架），前端戰況看板以原生 JavaScript 實作，透過 WebSocket 即時推送攻防狀態供現場投影。</p>
-                    <h4>以紫隊組長身份負責：</h4>
-                    <ul>
-                        <li><span class="item-title">事件關聯邏輯</span><span>開發將紅隊攻擊紀錄與藍隊修補事件自動配對的核心判斷邏輯</span></li>
-                        <li><span class="item-title">偵測規則設計</span><span>定義各攻擊手法的識別條件與分類規則（對應 MITRE ATT&amp;CK 框架）</span></li>
-                        <li><span class="item-title">前端戰況看板</span><span>實作 1920×1080 固定畫布、等比縮放的投影介面，呈現攻擊技術分類與各手法當前攻防狀態</span></li>
-                        <li><span class="item-title">部署驗證</span><span>於真實演練 VM 環境進行部署、除錯與資料正確性把關</span></li>
-                    </ul>
-                    <p>技術： Python・PostgreSQL・WebSocket・HTML/JavaScript</p>
-
-                    <h4>功能演示</h4>
-                    <div class="demo">
-                        <p>戰況看板展示版（以假資料模擬即時攻防事件，無需後端）</p>
-                        <a class="cert-btn" href="demos/metis-demo.html" target="_blank" rel="noopener">開啟 Demo</a>
+            <div class="works-grid">
+                <!-- Metis -->
+                <article class="work">
+                    <a class="work-cover" href="demos/metis-demo.html" target="_blank" rel="noopener" aria-label="開啟 Metis Demo">
+                        <img src="docs/metis-demo.jpg" alt="Metis 戰況看板畫面" loading="lazy" width="1200" height="675">
+                    </a>
+                    <div class="work-body">
+                        <span class="work-role">紫隊組長</span>
+                        <h3>Metis <small>資安攻防演練平台</small></h3>
+                        <p class="work-summary">為中小企業紅藍隊演練設計的即時分析平台。自動配對紅隊攻擊與藍隊修補事件，追蹤 13 種攻擊技術（對應 MITRE ATT&amp;CK）的攻防狀態，以 WebSocket 即時推送至現場投影看板。</p>
+                        <ul class="tags">
+                            <li>Python</li><li>PostgreSQL</li><li>WebSocket</li><li>JavaScript</li>
+                        </ul>
+                        <div class="work-actions">
+                            <a class="btn btn-primary btn-sm" href="demos/metis-demo.html" target="_blank" rel="noopener">開啟 Demo</a>
+                        </div>
                     </div>
-                </div>
-            </details>
-        </li>
+                    <details class="work-more">
+                        <summary>專案細節</summary>
+                        <p>角色：紫隊組長 / 偵測規則設計・攻防事件關聯・前端戰況看板</p>
+                        <p>平台同時收集紅隊攻擊指令與藍隊修補紀錄，透過 Python 自行開發的事件關聯邏輯，追蹤每個攻擊手法在演練過程中的狀態——攻擊是否成功突破、對應的防守漏洞是否在演練結束前被修補封堵。涵蓋外網與內網兩個環境架構。Demo 以假資料模擬即時攻防事件，無需後端即可瀏覽。</p>
+                        <ul class="duty-list">
+                            <li><span class="duty-title">事件關聯邏輯</span><span>開發將紅隊攻擊紀錄與藍隊修補事件自動配對的核心判斷邏輯</span></li>
+                            <li><span class="duty-title">偵測規則設計</span><span>定義各攻擊手法的識別條件與分類規則（對應 MITRE ATT&amp;CK 框架）</span></li>
+                            <li><span class="duty-title">前端戰況看板</span><span>實作 1920×1080 固定畫布、等比縮放的投影介面，呈現攻擊技術分類與各手法當前攻防狀態</span></li>
+                            <li><span class="duty-title">部署驗證</span><span>於真實演練 VM 環境進行部署、除錯與資料正確性把關</span></li>
+                        </ul>
+                    </details>
+                </article>
 
-        <li>
-            <details class="project" name="project">
-                <summary>
-                    <h3>虛擬健身教練 — Xsens 動作偵測與評分系統</h3>
-                </summary>
-
-                <div class="project-detail">
-                    <h4>作品介紹</h4>
-                    <p>角色：後端工程師 / Rep 判斷狀態機・評分邏輯・認證與資安防護</p>
-                    <p>結合 Xsens 慣性感測器的健身動作偵測系統，即時分析使用者的運動姿勢，並計算完成次數與動作評分。系統分為健身房現場（即時視覺回饋）與家用網頁（歷史紀錄查詢）兩種使用情境，後端服務負責訓練資料的驗證、評分與儲存。</p>
-                    <p>後端採用「不信任客戶端」的設計：感測端只負責回報原始角度資料，動作是否有效、完成幾下、分數多少，一律由後端重新驗證與計算，避免分數被偽造。</p>
-                    <h4>負責後端 FastAPI 服務開發：</h4>
-                    <ul>
-                        <li><span class="item-title">Rep 判斷狀態機</span><span>以「站立→下降→最低點→上升→完成」五階段判斷一次完整動作，並設計防呆機制，單純晃動或沒蹲到底的動作不會被誤算為一次</span></li>
-                        <li><span class="item-title">評分邏輯設計</span><span>與 PM 討論評分規則，區分即時視覺回饋、里程碑與整組評分三個層次，各自採用適合的判斷方式</span></li>
-                        <li><span class="item-title">認證與權限</span><span>實作 JWT 雙軌身分驗證（使用者／裝置）、Email 驗證碼註冊與密碼重設流程，並以 IDOR 防護確保使用者只能存取自己的資料</span></li>
-                        <li><span class="item-title">資安防護</span><span>登入 Rate Limiting、請求大小限制，以及串接外部服務（寄信、圖片簽署）時的容錯處理，確保外部服務異常不會拖垮核心 API</span></li>
-                        <li><span class="item-title">部署驗證</span><span>於 Linux VM 環境部署、排查環境差異問題並完成端到端測試</span></li>
-                    </ul>
-                    <p>技術： Python・FastAPI・JWT・bcrypt・Linux</p>
-
-                    <!-- <h4>功能演示</h4> -->
-                    <div class="demo">
-                        <!-- <p>之後放入演示畫面</p> -->
+                <!-- 虛擬健身教練 -->
+                <article class="work">
+                    <div class="work-cover work-cover-placeholder" aria-hidden="true"><span>虛擬健身教練</span></div>
+                    <div class="work-body">
+                        <span class="work-role">後端開發</span>
+                        <h3>虛擬健身教練 <small>Xsens 動作偵測與評分系統</small></h3>
+                        <p class="work-summary">結合 Xsens 慣性感測器即時分析運動姿勢、計算次數與評分。後端採「不信任客戶端」設計，有效次數與分數一律由伺服器重新驗證，避免分數被偽造。</p>
+                        <ul class="tags">
+                            <li>Python</li><li>FastAPI</li><li>JWT</li><li>bcrypt</li><li>Linux</li>
+                        </ul>
                     </div>
-                </div>
-            </details>
-        </li>
+                    <details class="work-more">
+                        <summary>專案細節</summary>
+                        <p>系統分為健身房現場（即時視覺回饋）與家用網頁（歷史紀錄查詢）兩種使用情境，後端服務負責訓練資料的驗證、評分與儲存。</p>
+                        <ul class="duty-list">
+                            <li><span class="duty-title">Rep 判斷狀態機</span><span>以「站立→下降→最低點→上升→完成」五階段判斷一次完整動作，並設計防呆機制，單純晃動或沒蹲到底的動作不會被誤算為一次</span></li>
+                            <li><span class="duty-title">評分邏輯設計</span><span>與 PM 討論評分規則，區分即時視覺回饋、里程碑與整組評分三個層次，各自採用適合的判斷方式</span></li>
+                            <li><span class="duty-title">認證與權限</span><span>實作 JWT 雙軌身分驗證（使用者／裝置）、Email 驗證碼註冊與密碼重設流程，並以 IDOR 防護確保使用者只能存取自己的資料</span></li>
+                            <li><span class="duty-title">資安防護</span><span>登入 Rate Limiting、請求大小限制，以及串接外部服務（寄信、圖片簽署）時的容錯處理，確保外部服務異常不會拖垮核心 API</span></li>
+                            <li><span class="duty-title">部署驗證</span><span>於 Linux VM 環境部署、排查環境差異問題並完成端到端測試</span></li>
+                        </ul>
+                    </details>
+                </article>
 
-        <li>
-            <details class="project" name="project">
-                <summary>
-                    <h3>GPS 迎賓系統 — VIP 客戶進店偵測與派工通知</h3>
-                </summary>
-
-                <div class="project-detail">
-                    <h4>作品介紹</h4>
-                    <p>角色：後端開發</p>
-                    <p>透過藍牙／GPS 訊號自動偵測 VIP 客戶進店，即時派工並通知服務人員前往接待。系統整合 MQTT 高頻定位、WebSocket 即時推播與 Telegram 機器人互動。專案因與已知現有技術重疊度過高而停止開發。</p>
-                    <h4>以後端開發身份負責：</h4>
-                    <ul>
-                        <li><span class="item-title">身分認證</span><span>管理後台登入與存取控制，採 JWT 驗證；WebSocket 連線改用一次性票券鑑權，避免憑證出現在網址與存取紀錄中</span></li>
-                        <li><span class="item-title">派工演算法</span><span>以專屬經營人員優先、忙碌時自動改派閒置人員的規則，決定通知對象</span></li>
-                        <li><span class="item-title">訊號處理</span><span>處理圍欄進出事件與定位訊號，以兩層去重機制擋掉網路重送與圍欄邊緣來回走動造成的重複通知</span></li>
-                    </ul>
-                    <p>技術：Python・FastAPI・PostgreSQL・MQTT・WebSocket・Telegram Bot</p>
-
-                    <!-- <h4>功能演示</h4> -->
-                    <div class="demo">
-                        <!-- <p>之後放入演示畫面</p> -->
+                <!-- 來點送 -->
+                <article class="work">
+                    <div class="work-cover work-cover-placeholder" aria-hidden="true"><span>來點送</span></div>
+                    <div class="work-body">
+                        <span class="work-role">總PM</span>
+                        <h3>來點送 ComeOrder <small>團購訂餐平台</small></h3>
+                        <p class="work-summary">讓本身有外送的店家透過一條揪團連結湊足外送門檻，由店家自行配送、不經第三方外送平台。訪客免登入即可點餐，開團人一鍵彙整訂單貼給店家。</p>
+                        <ul class="tags">
+                            <li>專案管理</li><li>系統分析</li><li>FastAPI</li><li>PostgreSQL</li><li>React</li>
+                        </ul>
                     </div>
-                </div>
-            </details>
-        </li>
+                    <details class="work-more">
+                        <summary>專案細節</summary>
+                        <p>目標用戶為公司、培訓班等需要大量訂餐、又希望每個人點自己喜歡餐點的團體。UAT 版本於教室實際上線，訂單實際交給店家。</p>
+                        <ul class="duty-list">
+                            <li><span class="duty-title">需求與範圍</span><span>撰寫 SA / SD 文件，將功能分為必做、應做、待定三級，明確界定本版範圍（不含金流與配送管理）</span></li>
+                            <li><span class="duty-title">時程規劃</span><span>規劃初版 Demo、UAT 上線與研討會發表等里程碑，以細表追蹤負責人與進度</span></li>
+                            <li><span class="duty-title">協作規範</span><span>制定 GitHub Issue / PR 流程、分支命名與 Code Review 規範，確認後才合併進主分支</span></li>
+                            <li><span class="duty-title">跨職能溝通</span><span>協調前後端、FDE 與 QA，追蹤待確認事項並與店家洽談外送門檻等營運條件</span></li>
+                        </ul>
+                    </details>
+                </article>
 
-        <li>
-            <details class="project" name="project">
-                <summary>
-                    <h3>FileGuard — 檔案完整性監控工具</h3>
-                </summary>
-
-                <div class="project-detail">
-                    <h4>作品介紹</h4>
-                    <p>角色：個人專案 / 獨立設計與開發</p>
-                    <p>偵測指定資料夾或檔案的未預期異動（新增・修改・刪除），設計初衷是在使用 AI 輔助開發工具時，掌握專案關鍵檔案（如 .env、設定檔）是否被意外更動。</p>
-                    <p>以 SHA256 雜湊比對判斷檔案內容是否真的改變（而非只看修改時間），並以 SQLite 儲存歷史事件與各檔案最新雜湊狀態，支援多個資料夾各自獨立的基準線。偵測到異動時，會透過系統桌面通知、提示音與 Discord Webhook 多管道提醒，任一管道失效都不影響監控本身。提供 Windows GUI（打包為正式安裝程式）與跨平台 CLI（Windows / Linux 驗證）兩種使用方式，共用同一套底層模組。</p>
-                    <h4>負責：</h4>
-                    <ul>
-                        <li><span class="item-title">核心監控邏輯</span><span>以定期掃描建立雜湊基準線，比對新舊狀態，判定新增 / 修改 / 刪除事件，支援排除資料夾與檔案樣式（避免編輯器暫存檔誤報）</span></li>
-                        <li><span class="item-title">資料庫設計</span><span>events 表保留完整歷史、files 表保存最新狀態；以 (folder, path) 組合主鍵讓不同監控目標互不干擾，解決切換資料夾時大量誤判刪除的問題</span></li>
-                        <li><span class="item-title">雙介面共用架構</span><span>將掃描、雜湊、資料庫抽成共用模組，GUI（customtkinter）與 CLI 僅負責呈現層</span></li>
-                        <li><span class="item-title">容錯與跨平台</span><span>於 WSL 無桌面環境測試時發現通知例外會中斷整個監控迴圈，改以 try/except 隔離各提醒管道；儲存路徑與提示音依作業系統切換</span></li>
-                        <li><span class="item-title">打包與發布</span><span>以 PyInstaller + Inno Setup 製作 Windows 安裝程式，並於另一台電腦實測，排除打包後圖示路徑遺失、plyer 動態模組未被打包等問題；GitHub Releases 發布，CLI 以 git clone 取得</span></li>
-                    </ul>
-                    <p>技術： Python・SQLite・SHA256（hashlib）・customtkinter・PyInstaller・Inno Setup・Discord Webhook</p>
-
-                    <!-- <h4>功能演示</h4> -->
-                    <div class="demo">
-                        <!-- <p>之後放入演示畫面</p> -->
+                <!-- GPS 迎賓系統 -->
+                <article class="work">
+                    <div class="work-cover work-cover-placeholder" aria-hidden="true"><span>GPS 迎賓系統</span></div>
+                    <div class="work-body">
+                        <span class="work-role">後端開發</span>
+                        <h3>GPS 迎賓系統 <small>VIP 客戶進店偵測與派工通知</small></h3>
+                        <p class="work-summary">透過藍牙／GPS 訊號偵測 VIP 客戶進店，即時派工通知服務人員。整合 MQTT 高頻定位、WebSocket 推播與 Telegram 機器人。</p>
+                        <ul class="tags">
+                            <li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>MQTT</li><li>WebSocket</li>
+                        </ul>
                     </div>
-                </div>
-            </details>
-        </li>
+                    <details class="work-more">
+                        <summary>專案細節</summary>
+                        <p>專案因與已知現有技術重疊度過高而停止開發。</p>
+                        <ul class="duty-list">
+                            <li><span class="duty-title">身分認證</span><span>管理後台登入與存取控制，採 JWT 驗證；WebSocket 連線改用一次性票券鑑權，避免憑證出現在網址與存取紀錄中</span></li>
+                            <li><span class="duty-title">派工演算法</span><span>以專屬經營人員優先、忙碌時自動改派閒置人員的規則，決定通知對象</span></li>
+                            <li><span class="duty-title">訊號處理</span><span>處理圍欄進出事件與定位訊號，以兩層去重機制擋掉網路重送與圍欄邊緣來回走動造成的重複通知</span></li>
+                        </ul>
+                    </details>
+                </article>
 
-        <li>
-            <details class="project" name="project">
-                <summary>
-                    <h3>SiteNap — 強制休息遮罩 Chrome 擴充功能</h3>
-                </summary>
-
-                <div class="project-detail">
-                    <h4>作品介紹</h4>
-                    <p>角色：獨立開發 / 功能實作・跨分頁狀態同步・遮罩與動畫互動</p>
-                    <p>啟動後在目前分頁疊加全螢幕遮罩與動畫，阻擋底下網頁的點擊與滾動，用於強制休息或防止被旁人偷看的 Chrome 擴充功能（Manifest V3）。</p>
-                    <p>支援倒數自動關閉（5–100 分鐘）、鎖定機制與三種可即時切換的視覺模式，並可選擇只遮罩單一分頁。以原生 JavaScript 實作，無框架與建置流程，原始碼公開於 GitHub，已於 Chrome、Edge 測試。</p>
-                    <h4>實作內容：</h4>
-                    <ul>
-                        <li><span class="item-title">跨分頁狀態同步</span><span>以 chrome.storage.local 搭配 storage.onChanged，讓開關、視覺模式與鎖定狀態在所有分頁即時一致；排查並修復 storage key 命名不一致、快速開關造成的非同步時序競態</span></li>
-                        <li><span class="item-title">「僅此分頁」模式</span><span>每個分頁使用獨立的 storage key，由 background service worker 回報分頁 ID，讓遮罩在重新整理（F5）後仍保留；分頁關閉與瀏覽器啟動時自動清理殘留資料</span></li>
-                        <li><span class="item-title">鎖定機制</span><span>在 content script 統一把關，popup 按鈕與 Esc 鍵皆受限，倒數中不可解鎖、但可中途加鎖；倒數到時的自動關閉走獨立路徑，避免鎖定造成死鎖</span></li>
-                        <li><span class="item-title">遮罩與動畫</span><span>全螢幕遮罩同時攔截點擊與滾輪事件；三種視覺模式（CSS 漸層轉圈、SVG 動畫貓咪、內嵌 SVG 睡覺雲）切換時先淡出再淡入</span></li>
-                    </ul>
-                    <p>技術： JavaScript・Chrome Extension（Manifest V3）・chrome.storage・HTML/CSS</p>
-
-                    <!-- <h4>功能演示</h4> -->
-                    <div class="demo">
-                        <!-- <p>之後放入演示畫面</p> -->
+                <!-- FileGuard -->
+                <article class="work">
+                    <div class="work-cover work-cover-placeholder" aria-hidden="true"><span>FileGuard</span></div>
+                    <div class="work-body">
+                        <span class="work-role">獨立開發</span>
+                        <h3>FileGuard <small>檔案完整性監控工具</small></h3>
+                        <p class="work-summary">以 SHA256 雜湊偵測資料夾的新增、修改、刪除，透過桌面通知與 Discord Webhook 多管道提醒。提供 Windows 安裝版 GUI 與跨平台 CLI。</p>
+                        <ul class="tags">
+                            <li>Python</li><li>SQLite</li><li>customtkinter</li><li>PyInstaller</li>
+                        </ul>
                     </div>
-                </div>
-            </details>
-        </li>
-    </ul>
+                    <details class="work-more">
+                        <summary>專案細節</summary>
+                        <p>設計初衷是在使用 AI 輔助開發工具時，掌握專案關鍵檔案（如 .env、設定檔）是否被意外更動。以 SQLite 儲存歷史事件與各檔案最新雜湊狀態，支援多個資料夾各自獨立的基準線，任一提醒管道失效都不影響監控本身。</p>
+                        <ul class="duty-list">
+                            <li><span class="duty-title">核心監控邏輯</span><span>以定期掃描建立雜湊基準線，比對新舊狀態，判定新增 / 修改 / 刪除事件，支援排除資料夾與檔案樣式（避免編輯器暫存檔誤報）</span></li>
+                            <li><span class="duty-title">資料庫設計</span><span>events 表保留完整歷史、files 表保存最新狀態；以 (folder, path) 組合主鍵讓不同監控目標互不干擾，解決切換資料夾時大量誤判刪除的問題</span></li>
+                            <li><span class="duty-title">雙介面共用架構</span><span>將掃描、雜湊、資料庫抽成共用模組，GUI（customtkinter）與 CLI 僅負責呈現層</span></li>
+                            <li><span class="duty-title">容錯與跨平台</span><span>於 WSL 無桌面環境測試時發現通知例外會中斷整個監控迴圈，改以 try/except 隔離各提醒管道；儲存路徑與提示音依作業系統切換</span></li>
+                            <li><span class="duty-title">打包與發布</span><span>以 PyInstaller + Inno Setup 製作 Windows 安裝程式，並於另一台電腦實測，排除打包後圖示路徑遺失、plyer 動態模組未被打包等問題；GitHub Releases 發布，CLI 以 git clone 取得</span></li>
+                        </ul>
+                    </details>
+                </article>
 
-    <h2>證照</h2>
-    <ul class="cert-list">
-        <li>
-            <h3>Fortinet Network Security</h3>
-            <p>Deploying Security Strategies for Modern Network（2026/07/03）</p>
-            <a class="cert-btn" href="docs/fortinet-certificate.pdf" target="_blank" rel="noopener">查看證書</a>
-        </li>
-    </ul>
-</div>
-</div>
-<script src="script.js"></script>
+                <!-- SiteNap -->
+                <article class="work">
+                    <div class="work-cover work-cover-placeholder" aria-hidden="true"><span>SiteNap</span></div>
+                    <div class="work-body">
+                        <span class="work-role">獨立開發</span>
+                        <h3>SiteNap <small>強制休息遮罩 Chrome 擴充功能</small></h3>
+                        <p class="work-summary">在分頁疊加全螢幕遮罩與動畫，用於強制休息或防窺。支援倒數關閉、鎖定機制、三種視覺模式與單一分頁模式，原生 JavaScript 實作（Manifest V3）。</p>
+                        <ul class="tags">
+                            <li>JavaScript</li><li>Manifest V3</li><li>chrome.storage</li><li>HTML/CSS</li>
+                        </ul>
+                    </div>
+                    <details class="work-more">
+                        <summary>專案細節</summary>
+                        <p>倒數自動關閉可設定 5–100 分鐘，無框架與建置流程，原始碼公開於 GitHub，已於 Chrome、Edge 測試。</p>
+                        <ul class="duty-list">
+                            <li><span class="duty-title">跨分頁狀態同步</span><span>以 chrome.storage.local 搭配 storage.onChanged，讓開關、視覺模式與鎖定狀態在所有分頁即時一致；排查並修復 storage key 命名不一致、快速開關造成的非同步時序競態</span></li>
+                            <li><span class="duty-title">「僅此分頁」模式</span><span>每個分頁使用獨立的 storage key，由 background service worker 回報分頁 ID，讓遮罩在重新整理（F5）後仍保留；分頁關閉與瀏覽器啟動時自動清理殘留資料</span></li>
+                            <li><span class="duty-title">鎖定機制</span><span>在 content script 統一把關，popup 按鈕與 Esc 鍵皆受限，倒數中不可解鎖、但可中途加鎖；倒數到時的自動關閉走獨立路徑，避免鎖定造成死鎖</span></li>
+                            <li><span class="duty-title">遮罩與動畫</span><span>全螢幕遮罩同時攔截點擊與滾輪事件；三種視覺模式（CSS 漸層轉圈、SVG 動畫貓咪、內嵌 SVG 睡覺雲）切換時先淡出再淡入</span></li>
+                        </ul>
+                    </details>
+                </article>
+            </div>
+        </section>
+
+        <!-- 技能 -->
+        <section id="skills" class="section container">
+            <div class="section-head">
+                <span class="section-index">02</span>
+                <h2>技術能力</h2>
+            </div>
+            <ul class="skills-grid">
+                <li><h3>Python</h3><p>FastAPI 後端服務</p></li>
+                <li><h3>Git / GitHub</h3><p>版本控制、協作開發</p></li>
+                <li><h3>Linux Ubuntu</h3><p>系統管理、服務建置</p></li>
+                <li><h3>Docker</h3><p>容器化部署、CI/CD</p></li>
+                <li><h3>ELK / Splunk</h3><p>Log 分析、監控視覺化</p></li>
+                <li><h3>Grafana</h3><p>資料視覺化、儀表板設計</p></li>
+                <li><h3>HTML / JavaScript</h3><p>前端開發、互動功能實現</p></li>
+                <li><h3>GCP</h3><p>雲端平台、服務部署</p></li>
+            </ul>
+        </section>
+
+        <!-- 經歷與證照 -->
+        <section id="experience" class="section container">
+            <div class="section-head">
+                <span class="section-index">03</span>
+                <h2>學經歷與證照</h2>
+            </div>
+            <div class="exp-grid">
+                <ol class="timeline">
+                    <li>
+                        <span class="timeline-date">2026/04 – 2026/09</span>
+                        <h3>雲端資安工程師養成班</h3>
+                        <p>進修</p>
+                    </li>
+                    <li>
+                        <span class="timeline-date">2018/09 – 2025/12</span>
+                        <h3>南台科技大學</h3>
+                        <p>視覺傳達設計</p>
+                    </li>
+                    <li>
+                        <span class="timeline-date">2022/10 – 2025/07</span>
+                        <h3>台安藥局</h3>
+                        <p>門市櫃台人員</p>
+                    </li>
+                </ol>
+
+                <div class="cert-card">
+                    <span class="work-role">證照</span>
+                    <h3>Fortinet Network Security</h3>
+                    <p>Deploying Security Strategies for Modern Network</p>
+                    <p class="cert-date">2026/07/03</p>
+                    <a class="btn btn-outline btn-sm" href="docs/fortinet-certificate.pdf" target="_blank" rel="noopener">查看證書</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 聯絡 -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <h2>聯絡我</h2>
+            <ul class="contact-list">
+                <li><span class="icon mobile"></span><span>0970750221</span></li>
+                <li><span class="icon envelope"></span><a href="mailto:a2357756@gmail.com">a2357756@gmail.com</a></li>
+                <li><span class="icon github"></span><a href="https://github.com/a2357756" target="_blank" rel="noopener">github.com/a2357756</a></li>
+            </ul>
+            <p class="footer-note">© 2026 Jenny Lin</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
 </body>
 </html>

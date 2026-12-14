@@ -1,161 +1,199 @@
-// 用canvas製作 先找background元素
-const canvas = document.getElementById("background");
-// 使用 2D 繪圖
-const ctx = canvas.getContext("2d");
+// 系統設定為「減少動態效果」時，所有動畫改為靜態呈現
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// 從 CSS :root 讀取點點顏色，並隨深淺色模式自動更新
-let dotColor = getComputedStyle(document.documentElement).getPropertyValue("--dot-color").trim() || "rgba(205, 236, 250, 0.4)";
-window.matchMedia("(prefers-color-scheme: light)").addEventListener("change", () => {
-    dotColor = getComputedStyle(document.documentElement).getPropertyValue("--dot-color").trim();
-});
-
-// 定義雨滴點點
-let dots = [];
-
-// 定義滑鼠位置
-const mouse = {
-    x: null,
-    y: null
-};
-
-//  動畫參數調整區
-const rainSpeed = 2;       // 雨滴下落速度（數字越大越快：2 是慢速細雨，5 是中等，10 是暴雨）
-const mouseRadius = 90;     // 滑鼠雨傘範圍（半徑 px）
-const rainDensity = 4500;    // 雨滴密度（數字越小雨滴越多：2000 密，5000 稀疏）
-
-// 調整canvas大小，讓它填滿整個視窗
-function resizeCanvas() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-
-    createDots();
+// 從 CSS 變數讀取配色，與網站主題一致
+const rootStyles = getComputedStyle(document.documentElement);
+function cssColor(name, fallback) {
+    const hex = (rootStyles.getPropertyValue(name).trim() || fallback).replace("#", "");
+    const n = parseInt(hex, 16);
+    return `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`;
 }
+const RGB_PRIMARY = cssColor("--primary", "#174B4B");
+const RGB_SECONDARY = cssColor("--secondary", "#527D78");
 
-// 創建雨滴點點
-function createDots() {
-    dots = [];
-    // 依照畫面大小與密度決定雨滴數量
-    const count = Math.floor((canvas.width * canvas.height) / rainDensity);
 
-    for (let i = 0; i < count; i++) {
-        const speedVariance = 0.75 + Math.random() * 0.5; // 每顆雨滴速度稍微不同
-        dots.push({
-            x: Math.random() * canvas.width,
-            y: Math.random() * canvas.height,
-            vx: 0,
-            vy: rainSpeed * speedVariance,
-            speedVariance: speedVariance,
-            radius: 1.5 + Math.random() * 1.2
-        });
+/* ========== 1. 背景粒子連線 ========== */
+(() => {
+    const canvas = document.getElementById("background");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+
+    // 參數調整區
+    const DENSITY = 14000;    // 每多少平方像素一顆粒子（越小越多）
+    const MAX_COUNT = 110;    // 粒子數量上限，避免大螢幕過度運算
+    const LINK_DIST = 130;    // 粒子之間連線的最大距離（px）
+    const MOUSE_DIST = 180;   // 滑鼠與粒子連線的最大距離（px）
+    const SPEED = 0.25;       // 漂移速度
+
+    const mouse = { x: null, y: null };
+    let particles = [];
+    let width = 0;
+    let height = 0;
+
+    // 依視窗大小重建粒子，並依裝置像素比設定畫布解析度避免模糊
+    function resize() {
+        const dpr = window.devicePixelRatio || 1;
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        canvas.style.width = width + "px";
+        canvas.style.height = height + "px";
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.min(MAX_COUNT, Math.floor((width * height) / DENSITY));
+        particles = Array.from({ length: count }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: (Math.random() - 0.5) * SPEED * 2,
+            vy: (Math.random() - 0.5) * SPEED * 2,
+            r: 1.2 + Math.random() * 1.3
+        }));
+        if (reduceMotion) draw();
     }
-}
 
-// 監聽視窗大小改變事件，重新調整畫布大小
-window.addEventListener("resize", resizeCanvas);
+    function draw() {
+        ctx.clearRect(0, 0, width, height);
 
-// 監聽滑鼠移動事件，更新滑鼠位置
-window.addEventListener("mousemove", function(event) {
-    mouse.x = event.clientX;
-    mouse.y = event.clientY;
-});
-
-// 監聽滑鼠離開事件，將滑鼠位置設為 null
-window.addEventListener("mouseleave", function() {
-    mouse.x = null;
-    mouse.y = null;
-});
-
-// 動畫本體
-function animate() {
-
-    // 清除畫布(準備重新渲染)
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = dotColor;
-
-    dots.forEach(dot => {
-        const targetSpeed = rainSpeed * dot.speedVariance;
-        // 如果被彈開減速，自然重力加速回到終端速度
-        if (dot.vy < targetSpeed) {
-            dot.vy += 0.3;
-        }
-        // 水平空氣阻力（被彈開後慢慢恢復垂直落下）
-        dot.vx *= 0.95;
-
-        // 先移動雨滴
-        dot.x += dot.vx;
-        dot.y += dot.vy;
-
-        // 滑鼠擋雨（像一把隱形圓傘彈開／滑落雨滴）
-        if (mouse.x !== null && mouse.y !== null) {
-            const dx = dot.x - mouse.x;
-            const dy = dot.y - mouse.y;
-            const distance = Math.sqrt(dx * dx + dy * dy);
-
-            if (distance < mouseRadius && distance > 0) {
-                const nx = dx / distance;
-                const ny = dy / distance;
-
-                // 將雨滴推出滑鼠防護罩邊緣
-                dot.x = mouse.x + nx * mouseRadius;
-                dot.y = mouse.y + ny * mouseRadius;
-
-                // 碰到傘面時往兩側彈開滑落（正中間微偏隨機方向避免卡在傘頂）
-                const sideDir = Math.abs(nx) < 0.1 ? (Math.random() < 0.5 ? -0.4 : 0.4) : nx;
-                dot.vx = sideDir * (targetSpeed * 0.9);
-                // 若撞到上半部傘面則微幅彈起再往旁邊滑落
-                if (ny < 0) {
-                    dot.vy = ny * 1.5;
+        // 粒子之間的連線：距離越近線越明顯
+        ctx.lineWidth = 1;
+        for (let i = 0; i < particles.length; i++) {
+            const a = particles[i];
+            for (let j = i + 1; j < particles.length; j++) {
+                const b = particles[j];
+                const dist = Math.hypot(a.x - b.x, a.y - b.y);
+                if (dist < LINK_DIST) {
+                    ctx.strokeStyle = `rgba(${RGB_SECONDARY}, ${(1 - dist / LINK_DIST) * 0.35})`;
+                    ctx.beginPath();
+                    ctx.moveTo(a.x, a.y);
+                    ctx.lineTo(b.x, b.y);
+                    ctx.stroke();
                 }
             }
         }
 
-        // 超出畫面底部或左右時，重新從頂端落下
-        if (dot.y > canvas.height + 10) {
-            dot.y = -10;
-            dot.x = Math.random() * canvas.width;
-            dot.vx = 0;
-            dot.vy = targetSpeed;
-        } else if (dot.x < -10) {
-            dot.x = canvas.width + 10;
-        } else if (dot.x > canvas.width + 10) {
-            dot.x = -10;
-        }
-
-        // 畫點
-        ctx.beginPath();
-        ctx.arc(
-            dot.x,
-            dot.y,
-            dot.radius,
-            0,
-            Math.PI * 2
-        );
-        ctx.fill();
-    });
-
-    requestAnimationFrame(animate);
-}
-
-resizeCanvas();
-animate();
-
-// 作品展示手風琴效果：展開其中一個時，自動關閉其他已展開的作品並捲動到該作品最上方
-const projects = document.querySelectorAll(".project");
-projects.forEach(targetProject => {
-    targetProject.addEventListener("toggle", () => {
-        if (targetProject.open) {
-            projects.forEach(project => {
-                if (project !== targetProject) {
-                    project.open = false;
+        // 滑鼠與附近粒子的連線（主色），附近粒子同時轉為主色
+        for (const p of particles) {
+            let color = `rgba(${RGB_SECONDARY}, 0.55)`;
+            if (mouse.x !== null) {
+                const dist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+                if (dist < MOUSE_DIST) {
+                    const strength = 1 - dist / MOUSE_DIST;
+                    ctx.strokeStyle = `rgba(${RGB_PRIMARY}, ${strength * 0.6})`;
+                    ctx.beginPath();
+                    ctx.moveTo(p.x, p.y);
+                    ctx.lineTo(mouse.x, mouse.y);
+                    ctx.stroke();
+                    color = `rgba(${RGB_PRIMARY}, ${0.55 + strength * 0.4})`;
                 }
-            });
-            requestAnimationFrame(() => {
-                targetProject.scrollIntoView({
-                    behavior: "smooth",
-                    block: "start"
-                });
-            });
+            }
+            ctx.fillStyle = color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fill();
         }
-    });
-});
+    }
 
+    // 移動粒子，超出邊界時從另一側回來
+    function update() {
+        for (const p of particles) {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.x < -10) p.x = width + 10;
+            else if (p.x > width + 10) p.x = -10;
+            if (p.y < -10) p.y = height + 10;
+            else if (p.y > height + 10) p.y = -10;
+        }
+    }
+
+    function animate() {
+        update();
+        draw();
+        requestAnimationFrame(animate);
+    }
+
+    window.addEventListener("resize", resize);
+    window.addEventListener("pointermove", event => {
+        if (event.pointerType !== "mouse") return; // 觸控不觸發連線
+        mouse.x = event.clientX;
+        mouse.y = event.clientY;
+    });
+    document.documentElement.addEventListener("pointerleave", () => {
+        mouse.x = null;
+        mouse.y = null;
+    });
+
+    resize();
+    if (!reduceMotion) animate();
+})();
+
+
+/* ========== 2. 名字解碼效果 ========== */
+(() => {
+    const target = document.querySelector("[data-scramble]");
+    if (!target || reduceMotion) return;
+
+    const finalText = target.textContent;
+    const CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*<>/";
+    const DURATION = 40;  // 最晚的字在第幾個影格解出（約 60 影格 = 1 秒）
+    let frameId = null;
+
+    function scramble() {
+        cancelAnimationFrame(frameId); // 重複觸發時先停止上一輪，避免多輪疊加
+        // 每個字各自隨機決定解出的影格，空白不參與
+        const queue = [...finalText].map(char => ({
+            char,
+            end: char === " " ? 0 : Math.floor(Math.random() * DURATION) + 8
+        }));
+        let frame = 0;
+
+        const tick = () => {
+            let done = true;
+            target.textContent = queue.map(item => {
+                if (frame >= item.end) return item.char;
+                done = false;
+                return CHARS[Math.floor(Math.random() * CHARS.length)];
+            }).join("");
+            frame++;
+            if (!done) frameId = requestAnimationFrame(tick);
+        };
+        tick();
+    }
+
+    scramble();
+    target.addEventListener("mouseenter", scramble);
+})();
+
+
+/* ========== 3. 捲動進場 ========== */
+(() => {
+    const targets = document.querySelectorAll(
+        ".section-head, .work, .skills-grid li, .timeline li, .cert-card"
+    );
+    if (reduceMotion || !("IntersectionObserver" in window)) return;
+
+    // 動畫結束後移除進場用 class，避免影響卡片原本的 hover 效果
+    const cleanup = event => {
+        if (event.propertyName !== "opacity") return;
+        const el = event.currentTarget;
+        el.classList.remove("reveal", "is-visible");
+        el.style.removeProperty("--reveal-delay");
+        el.removeEventListener("transitionend", cleanup);
+    };
+
+    const observer = new IntersectionObserver(entries => {
+        // 同一批進入畫面的元素依序錯開出現
+        entries.filter(entry => entry.isIntersecting).forEach((entry, index) => {
+            const el = entry.target;
+            el.style.setProperty("--reveal-delay", `${index * 90}ms`);
+            el.addEventListener("transitionend", cleanup);
+            el.classList.add("is-visible");
+            observer.unobserve(el);
+        });
+    }, { threshold: 0.12 });
+
+    targets.forEach(el => {
+        el.classList.add("reveal");
+        observer.observe(el);
+    });
+})();
