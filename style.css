@@ -127,10 +127,16 @@ ul, ol {
     margin-top: 8px;
 }
 .hero-intro {
-    max-width: 640px;
     margin: 28px 0 36px;
-    font-size: 18px;
+    font-size: 17px;
     color: var(--text-muted);
+}
+.hero-intro p {
+    margin: 0 0 12px;
+}
+/* 每句獨立一行；寬度足夠時同一句不換行，窄螢幕才自然折行 */
+.hero-intro .line {
+    display: block;
 }
 .hero-actions {
     display: flex;
@@ -288,6 +294,72 @@ ul, ol {
 .work-cover:hover img {
     transform: scale(1.03);
 }
+/* 直式截圖：完整顯示於淺色底，不裁切 */
+.work-cover-contain {
+    background: var(--surface);
+}
+.work-cover-contain img {
+    object-fit: contain;
+    padding: 12px;
+}
+/* 可放大的截圖封面 */
+[data-lightbox] {
+    cursor: zoom-in;
+}
+[data-lightbox]:focus-visible {
+    outline: 3px solid var(--secondary);
+    outline-offset: 3px;
+}
+
+/* 燈箱：全螢幕放大檢視，背後深色遮罩 */
+.lightbox {
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: visible;
+    cursor: zoom-out;
+}
+.lightbox[open] {
+    animation: lightbox-in 0.25s ease;
+}
+.lightbox::backdrop {
+    background: rgba(13, 38, 38, 0.85);
+}
+.lightbox img {
+    display: block;
+    max-width: 92vw;
+    max-height: 88vh;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+.lightbox-close {
+    position: fixed;
+    top: 16px;
+    right: 20px;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    color: var(--white);
+    font-size: 28px;
+    line-height: 1;
+    cursor: pointer;
+}
+.lightbox-close:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+.lightbox-open {
+    overflow: hidden;
+}
+@keyframes lightbox-in {
+    from { opacity: 0; transform: scale(0.96); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
 /* 尚無截圖時的佔位封面 */
 .work-cover-placeholder {
     display: flex;
@@ -352,7 +424,7 @@ ul, ol {
 /* 技能 */
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 32px 24px;
 }
 /* 無框設計：上方細線，左端疊一段主色短粗線作為重點 */
@@ -589,5 +661,8 @@ ul, ol {
     .btn,
     .work-cover img {
         transition: none;
+    }
+    .lightbox[open] {
+        animation: none;
     }
 }

@@ -197,3 +197,43 @@ const RGB_SECONDARY = cssColor("--secondary", "#527D78");
         observer.observe(el);
     });
 })();
+
+
+/* ========== 4. 截圖放大燈箱 ========== */
+(() => {
+    const dialog = document.querySelector(".lightbox");
+    if (!dialog || typeof dialog.showModal !== "function") return;
+    const image = dialog.querySelector("img");
+    let lastTrigger = null;
+
+    function open(trigger) {
+        const source = trigger.querySelector("img");
+        if (!source) return;
+        lastTrigger = trigger;
+        image.src = source.currentSrc || source.src;
+        image.alt = source.alt;
+        dialog.showModal();
+        document.documentElement.classList.add("lightbox-open"); // 鎖定背景捲動
+    }
+
+    // 點擊或按 Enter / 空白鍵開啟
+    document.querySelectorAll("[data-lightbox]").forEach(trigger => {
+        trigger.addEventListener("click", () => open(trigger));
+        trigger.addEventListener("keydown", event => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                open(trigger);
+            }
+        });
+    });
+
+    // 點遮罩、圖片或關閉鈕都關閉；Esc 由 dialog 原生處理
+    dialog.addEventListener("click", () => dialog.close());
+
+    // 關閉後解除捲動鎖定，並把焦點還給原本的卡片
+    dialog.addEventListener("close", () => {
+        document.documentElement.classList.remove("lightbox-open");
+        image.removeAttribute("src");
+        if (lastTrigger) lastTrigger.focus();
+    });
+})();

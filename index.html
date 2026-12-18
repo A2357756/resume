@@ -26,9 +26,18 @@
     <main id="top">
         <!-- 首屏介紹 -->
         <section class="hero container">
-            <p class="hero-eyebrow">Security Engineering · Python Backend</p>
+            <p class="hero-eyebrow">Python Backend · Security</p>
             <h1>林靖淩 <span data-scramble>Jenny Lin</span></h1>
-            <p class="hero-intro">注重於資安工程與 Python 後端開發，具備 FastAPI 與 API 邏輯設計經驗。<br>擅長拆解問題結構，進行事件分析與補齊系統功能缺口。</p>
+            <div class="hero-intro">
+                <p>
+                    <span class="line">以 Python 後端開發為主要方向，具備 FastAPI、RESTful API、資料庫操作及系統整合經驗。</span>
+                    <span class="line">參與過多項系統開發專案，涵蓋即時資料處理、業務邏輯設計、身分驗證及事件判斷，也曾負責需求分析、SA／SD 文件撰寫與開發流程規劃。</span>
+                </p>
+                <p>
+                    <span class="line">擅長從功能需求出發理解系統運作方式，將複雜問題拆解成可分析與驗證的部分。</span>
+                    <span class="line">除了關注功能是否正常運作，也會考慮資料正確性、異常情境與安全性，希望持續深化後端開發能力，參與完整的產品開發流程。</span>
+                </p>
+            </div>
             <div class="hero-actions">
                 <a class="btn btn-primary" href="#works">查看作品</a>
                 <a class="btn btn-outline" href="https://github.com/a2357756" target="_blank" rel="noopener">GitHub</a>
@@ -96,27 +105,19 @@
                     </details>
                 </article>
 
-                <!-- 來點送 -->
+                <!-- 專案 XXX（保密中） -->
                 <article class="work">
-                    <div class="work-cover work-cover-placeholder" aria-hidden="true"><span>來點送</span></div>
+                    <div class="work-cover work-cover-placeholder" aria-hidden="true"><span>保密專案</span></div>
                     <div class="work-body">
                         <span class="work-role">總PM</span>
-                        <h3>來點送 ComeOrder <small>團購訂餐平台</small></h3>
-                        <p class="work-summary">讓本身有外送的店家透過一條揪團連結湊足外送門檻，由店家自行配送、不經第三方外送平台。訪客免登入即可點餐，開團人一鍵彙整訂單貼給店家。</p>
+                        <h3>保密專案（NDA） <small>專案名稱暫不公開</small></h3>
+                        <p class="work-summary">
+                        負責需求訪談與功能規劃，撰寫 SA／SD 文件並管理開發時程與團隊協作。
+                        </p>
                         <ul class="tags">
-                            <li>專案管理</li><li>系統分析</li><li>FastAPI</li><li>PostgreSQL</li><li>React</li>
+                            <li>GitHub</li><li>SA / SD</li>
                         </ul>
                     </div>
-                    <details class="work-more">
-                        <summary>專案細節</summary>
-                        <p>目標用戶為公司、培訓班等需要大量訂餐、又希望每個人點自己喜歡餐點的團體。UAT 版本於教室實際上線，訂單實際交給店家。</p>
-                        <ul class="duty-list">
-                            <li><span class="duty-title">需求與範圍</span><span>撰寫 SA / SD 文件，將功能分為必做、應做、待定三級，明確界定本版範圍（不含金流與配送管理）</span></li>
-                            <li><span class="duty-title">時程規劃</span><span>規劃初版 Demo、UAT 上線與研討會發表等里程碑，以細表追蹤負責人與進度</span></li>
-                            <li><span class="duty-title">協作規範</span><span>制定 GitHub Issue / PR 流程、分支命名與 Code Review 規範，確認後才合併進主分支</span></li>
-                            <li><span class="duty-title">跨職能溝通</span><span>協調前後端、FDE 與 QA，追蹤待確認事項並與店家洽談外送門檻等營運條件</span></li>
-                        </ul>
-                    </details>
                 </article>
 
                 <!-- GPS 迎賓系統 -->
@@ -143,7 +144,9 @@
 
                 <!-- FileGuard -->
                 <article class="work">
-                    <div class="work-cover work-cover-placeholder" aria-hidden="true"><span>FileGuard</span></div>
+                    <div class="work-cover work-cover-contain" data-lightbox role="button" tabindex="0" aria-label="放大檢視 FileGuard 截圖">
+                        <img src="docs/fileguard.png" alt="FileGuard 監控設定介面" loading="lazy" width="572" height="836">
+                    </div>
                     <div class="work-body">
                         <span class="work-role">獨立開發</span>
                         <h3>FileGuard <small>檔案完整性監控工具</small></h3>
@@ -167,7 +170,9 @@
 
                 <!-- SiteNap -->
                 <article class="work">
-                    <div class="work-cover work-cover-placeholder" aria-hidden="true"><span>SiteNap</span></div>
+                    <div class="work-cover" data-lightbox role="button" tabindex="0" aria-label="放大檢視 SiteNap 截圖">
+                        <img src="docs/sitenap.png" alt="SiteNap 睡覺雲遮罩與設定面板" loading="lazy" width="1902" height="961">
+                    </div>
                     <div class="work-body">
                         <span class="work-role">獨立開發</span>
                         <h3>SiteNap <small>強制休息遮罩 Chrome 擴充功能</small></h3>
@@ -197,14 +202,11 @@
                 <h2>技術能力</h2>
             </div>
             <ul class="skills-grid">
-                <li><h3>Python</h3><p>FastAPI 後端服務</p></li>
-                <li><h3>Git / GitHub</h3><p>版本控制、協作開發</p></li>
-                <li><h3>Linux Ubuntu</h3><p>系統管理、服務建置</p></li>
-                <li><h3>Docker</h3><p>容器化部署、CI/CD</p></li>
-                <li><h3>ELK / Splunk</h3><p>Log 分析、監控視覺化</p></li>
-                <li><h3>Grafana</h3><p>資料視覺化、儀表板設計</p></li>
-                <li><h3>HTML / JavaScript</h3><p>前端開發、互動功能實現</p></li>
-                <li><h3>GCP</h3><p>雲端平台、服務部署</p></li>
+                <li><h3>後端開發</h3><p>Python・FastAPI・PostgreSQL・SQLite</p></li>
+                <li><h3>應用資安</h3><p>JWT・bcrypt・MITRE ATT&amp;CK</p></li>
+                <li><h3>系統與通訊</h3><p>Linux / Ubuntu・Docker・WebSocket・MQTT</p></li>
+                <li><h3>工具與監控</h3><p>Git / GitHub・ELK・Splunk・Grafana</p></li>
+                <li><h3>雲端平台</h3><p>GCP・Compute Engine・Cloud Run・Cloud Storage</p></li>
             </ul>
         </section>
 
@@ -217,13 +219,18 @@
             <div class="exp-grid">
                 <ol class="timeline">
                     <li>
+                        <span class="timeline-date">2026/10 – 至今</span>
+                        <h3>FDE 工程師養成班</h3>
+                        <p>進修</p>
+                    </li>
+                    <li>
                         <span class="timeline-date">2026/04 – 2026/09</span>
                         <h3>雲端資安工程師養成班</h3>
                         <p>進修</p>
                     </li>
                     <li>
                         <span class="timeline-date">2018/09 – 2025/12</span>
-                        <h3>南台科技大學</h3>
+                        <h3>南臺科技大學</h3>
                         <p>視覺傳達設計</p>
                     </li>
                     <li>
@@ -256,6 +263,12 @@
             <p class="footer-note">© 2026 Jenny Lin</p>
         </div>
     </footer>
+
+    <!-- 圖片放大燈箱 -->
+    <dialog class="lightbox" aria-label="圖片放大檢視">
+        <button class="lightbox-close" type="button" aria-label="關閉">&times;</button>
+        <img src="" alt="">
+    </dialog>
 
     <script src="script.js"></script>
 </body>
